@@ -16,8 +16,8 @@ I'll work with two samples of movie ratings: the data in one sample was collecte
 ```{r message=FALSE}
 library(readr)
 
-previous <- read_csv("C:/Users/USER/Downloads/fandango_score_comparison.csv")
-after <- read_csv("C:/Users/USER/Downloads/movie_ratings_16_17.csv")
+previous <- read_csv("fandango_score_comparison.csv")
+after <- read_csv("movie_ratings_16_17.csv")
 
 head(previous)
 ```
@@ -46,7 +46,7 @@ head(fandango_after)
 
 My goal is to determine whether there has been any change in Fandango's rating system after Hickey's analysis. The population of interest for my analysis is made of all the movie ratings stored on Fandango's website, regardless of the releasing year.
 
-Because I want to find out whether the parameters of this population changed after Hickey's analysis, I'm interested in sampling the population at two different periods in time — previous and after Hickey's analysis — so I can compare the two states.
+Because I want to find out whether the parameters of this population changed after Hickey's analysis, I'm interested in sampling the population at two different periods in time (before and after Hickey's analysis) so I can compare the two states.
 
 The data I'm working with was sampled at the moments I want: one sample was taken previous to the analysis, and the other after the analysis. I want to describe the population, so I need to make sure that the samples are representative, otherwise I should expect a large sampling error and, ultimately, wrong conclusions.
 
@@ -55,7 +55,7 @@ From Hickey's article and from the README.md of [the data set's repository](http
 * The movie must have had at least 30 fan ratings on Fandango's website at the time of sampling (Aug. 24, 2015).
 * The movie must have had tickets on sale in 2015.
 
-The sampling was clearly not random because not every movie had the same chance to be included in the sample — some movies didn't have a chance at all (like those having under 30 fan ratings or those without tickets on sale in 2015). It's questionable whether this sample is representative of the entire population I'm interested to describe. It seems more likely that it isn't, mostly because this sample is subject to temporal trends — e.g. movies in 2015 might have been outstandingly good or bad compared to other years.
+The sampling was clearly not random because not every movie had the same chance to be included in the sample. Some movies didn't have a chance at all (like those having under 30 fan ratings or those without tickets on sale in 2015). It's questionable whether this sample is representative of the entire population I'm interested to describe. It seems more likely that it isn't, mostly because this sample is subject to temporal trends, e.g. movies in 2015 might have been outstandingly good or bad compared to other years.
 
 The sampling conditions for my other sample were (as it can be read in the README.md of [the data set's repository](https://github.com/mircealex/Movie_ratings_2016_17)):
 
@@ -191,7 +191,7 @@ Two aspects are striking on the figure above:
 * Both distributions are strongly left skewed.
 * The 2016 distribution is slightly shifted to the left relative to the 2015 distribution.
 
-The left skew suggests that movies on Fandango are given mostly high and very high fan ratings. Coupled with the fact that Fandango sells tickets, the high ratings are a bit dubious. It'd be really interesting to investigate this further — ideally in a separate project, since this is quite irrelevant for the current goal of my analysis.
+The left skew suggests that movies on Fandango are given mostly high and very high fan ratings. Coupled with the fact that Fandango sells tickets, the high ratings are a bit dubious. It'd be really interesting to investigate this further, ideally in a separate project, since this is quite irrelevant for the current goal of my analysis.
 
 The slight left shift of the 2016 distribution is very interesting for my analysis. It shows that ratings were slightly lower in 2016 compared to 2015. This suggests that there was a difference indeed between Fandango's ratings for popular movies in 2015 and Fandango's ratings for popular movies in 2016. I can also see the direction of the difference: the ratings in 2016 were slightly lower compared to 2015.
 
@@ -207,9 +207,9 @@ fandango_2016 %>%
   summarize(Percentage = n() / nrow(fandango_2016) * 100)
 ```
 
-In 2016, very high ratings (4.5 and 5 stars) had lower percentages compared to 2015. In 2016, under 1% of the movies had a perfect rating of 5 stars, compared to 2015 when the percentage was close to 7%. Ratings of 4.5 were also more popular in 2015 — there were approximately 13% more movies rated with a 4.5 in 2015 compared to 2016.
+In 2016, very high ratings (4.5 and 5 stars) had lower percentages compared to 2015. In 2016, under 1% of the movies had a perfect rating of 5 stars, compared to 2015 when the percentage was close to 7%. Ratings of 4.5 were also more popular in 2015: there were approximately 13% more movies rated with a 4.5 in 2015 compared to 2016.
 
-The minimum rating is also lower in 2016 — 2.5 instead of 3 stars, the minimum of 2015. There clearly is a difference between the two frequency distributions.
+The minimum rating is also lower in 2016: 2.5 instead of 3 stars, the minimum of 2015. There clearly is a difference between the two frequency distributions.
 
 For some other ratings, the percentage went up in 2016. There was a greater percentage of movies in 2016 that received 3.5 and 4 stars, compared to 2015. 3.5 and 4.0 are high ratings and this challenges the direction of the change I saw on the kernel density plots.
 

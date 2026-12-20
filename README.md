@@ -18,6 +18,10 @@ The 2016 rating distribution sits slightly to the left of 2015, meaning ratings 
 
 The change is real but modest: on average, popular movies in 2016 were rated slightly lower than in 2015. The analysis doesn't prove Fandango deliberately changed its system, only that the ratings shifted down over that period.
 
+## How to run
+
+Open `fandango_ratings_comparison.Rmd` in RStudio with the two CSV files in the same folder and knit it. The rendered report is in `fandango_ratings_comparison.md`.
+
 ## Tech stack
 
 R, tidyverse (`readr`, `dplyr`, `ggplot2`). Written in R Markdown.

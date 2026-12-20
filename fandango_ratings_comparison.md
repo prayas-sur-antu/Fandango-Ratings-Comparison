@@ -22,8 +22,8 @@ stored as CSV files) and getting familiar with their structure.
 ``` r
 library(readr)
 
-previous <- read_csv("C:/Users/USER/Downloads/fandango_score_comparison.csv")
-after <- read_csv("C:/Users/USER/Downloads/movie_ratings_16_17.csv")
+previous <- read_csv("fandango_score_comparison.csv")
+after <- read_csv("movie_ratings_16_17.csv")
 
 head(previous)
 ```
@@ -107,8 +107,8 @@ regardless of the releasing year.
 
 Because I want to find out whether the parameters of this population
 changed after Hickey’s analysis, I’m interested in sampling the
-population at two different periods in time — previous and after
-Hickey’s analysis — so I can compare the two states.
+population at two different periods in time (before and after Hickey’s
+analysis) so I can compare the two states.
 
 The data I’m working with was sampled at the moments I want: one sample
 was taken previous to the analysis, and the other after the analysis. I
@@ -125,13 +125,13 @@ I can see that he used the following sampling criteria:
 - The movie must have had tickets on sale in 2015.
 
 The sampling was clearly not random because not every movie had the same
-chance to be included in the sample — some movies didn’t have a chance
-at all (like those having under 30 fan ratings or those without tickets
-on sale in 2015). It’s questionable whether this sample is
-representative of the entire population I’m interested to describe. It
-seems more likely that it isn’t, mostly because this sample is subject
-to temporal trends — e.g. movies in 2015 might have been outstandingly
-good or bad compared to other years.
+chance to be included in the sample. Some movies didn’t have a chance at
+all (like those having under 30 fan ratings or those without tickets on
+sale in 2015). It’s questionable whether this sample is representative
+of the entire population I’m interested to describe. It seems more
+likely that it isn’t, mostly because this sample is subject to temporal
+trends, e.g. movies in 2015 might have been outstandingly good or bad
+compared to other years.
 
 The sampling conditions for my other sample were (as it can be read in
 the README.md of [the data set’s
@@ -393,7 +393,7 @@ Two aspects are striking on the figure above:
 The left skew suggests that movies on Fandango are given mostly high and
 very high fan ratings. Coupled with the fact that Fandango sells
 tickets, the high ratings are a bit dubious. It’d be really interesting
-to investigate this further — ideally in a separate project, since this
+to investigate this further, ideally in a separate project, since this
 is quite irrelevant for the current goal of my analysis.
 
 The slight left shift of the 2016 distribution is very interesting for
@@ -437,10 +437,10 @@ fandango_2016 %>%
 In 2016, very high ratings (4.5 and 5 stars) had lower percentages
 compared to 2015. In 2016, under 1% of the movies had a perfect rating
 of 5 stars, compared to 2015 when the percentage was close to 7%.
-Ratings of 4.5 were also more popular in 2015 — there were approximately
+Ratings of 4.5 were also more popular in 2015: there were approximately
 13% more movies rated with a 4.5 in 2015 compared to 2016.
 
-The minimum rating is also lower in 2016 — 2.5 instead of 3 stars, the
+The minimum rating is also lower in 2016: 2.5 instead of 3 stars, the
 minimum of 2015. There clearly is a difference between the two frequency
 distributions.
 
